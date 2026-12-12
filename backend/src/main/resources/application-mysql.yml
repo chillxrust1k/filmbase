@@ -1,0 +1,7 @@
+# Профиль для MySQL: SPRING_PROFILES_ACTIVE=mysql
+# Данные подключения берутся из переменных окружения (см. .env.example).
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:filmbase}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+    username: ${DB_USER:filmbase}
+    password: ${DB_PASSWORD}

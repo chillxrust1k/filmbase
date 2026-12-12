@@ -1,0 +1,18 @@
+# Java / Maven
+backend/target/
+*.class
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Секреты
+.env
+
+.DS_Store
+Thumbs.db
