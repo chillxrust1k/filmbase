@@ -467,3 +467,13 @@ td select {
 .nav-btn-active:hover {
   background: linear-gradient(135deg, #ff9bd3, #b793ff);
 }
+
+.demo-banner {
+  font-size: 12px;
+  text-align: center;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #555;
+}

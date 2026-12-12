@@ -6,7 +6,8 @@ import AuthPage from "./pages/AuthPage";
 import MyFilmsPage from "./pages/MyFilmsPage";
 import FriendsPage from "./pages/FriendsPage";
 import AccountPage from "./pages/AccountPage";
-import api from "./api/client";
+import api, { DEMO } from "./api/client";
+import { resetDemo } from "./api/demoAdapter";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -36,6 +37,22 @@ function App() {
 
   return (
     <div className="app-shell">
+      {DEMO && (
+        <div className="demo-banner">
+          Демо-версия: сервер заменён данными в браузере, изменения сохраняются только у вас.{" "}
+          <span
+            className="link"
+            onClick={() => {
+              resetDemo();
+              window.location.reload();
+            }}
+          >
+            Сбросить данные
+          </span>
+          {" · "}
+          <a className="link" href="https://github.com/chillxrust1k/filmbase">Исходный код</a>
+        </div>
+      )}
       <Header user={user} setUser={setUser} />
       <Routes>
         <Route path="/" element={<CatalogPage user={user} />} />

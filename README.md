@@ -2,6 +2,8 @@
 
 Веб-сервис для личной коллекции фильмов: каталог с поиском, своя коллекция со статусами просмотра и оценками, друзья и просмотр их коллекций с настройками приватности.
 
+**[Открыть демо](https://chillxrust1k.github.io/filmbase/)** · вход `anna` / `demo123` или `admin` / `admin123`
+
 **Стек:** Java 17 · Spring Boot 3.5 (Web, Data JPA, Security, Validation) · MySQL / H2 · React 19 · React Router · Vite · Docker Compose
 
 ![Каталог](docs/catalog.png)
@@ -50,6 +52,12 @@ npm run dev
 ```
 
 Чтобы запустить сервер с MySQL, включите профиль `mysql` и передайте данные подключения через переменные окружения `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+
+### Демо на GitHub Pages
+
+На [chillxrust1k.github.io/filmbase](https://chillxrust1k.github.io/filmbase/) работает клиент в демо-режиме: вместо сервера запросы обрабатываются прямо в браузере (`frontend/src/api/demoAdapter.js`), данные хранятся в localStorage. Логика и проверки прав повторяют серверные. Сайт собирается и публикуется автоматически через GitHub Actions при каждом изменении клиента.
+
+Собрать демо локально: `VITE_DEMO=true npm run build`.
 
 ### Демо-аккаунты
 
