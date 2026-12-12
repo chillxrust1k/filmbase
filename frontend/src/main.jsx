@@ -5,8 +5,10 @@ import { DEMO } from "./api/client";
 import App from "./App";
 import "./index.css";
 import { applyTheme, initialTheme } from "./theme";
+import { reloadIfStale } from "./freshness";
 
 applyTheme(initialTheme());
+reloadIfStale();
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

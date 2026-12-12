@@ -10,17 +10,18 @@ const PALETTE = [
 ];
 
 function Poster({ film, small = false }) {
-  const [broken, setBroken] = useState(false);
+  // 0 — первая попытка, 1 — повторная (иногда первый запрос к картинке обрывается), 2 — сдаёмся
+  const [attempt, setAttempt] = useState(0);
   const cls = "poster" + (small ? " poster-small" : "");
-  if (film.posterUrl && !broken) {
+  if (film.posterUrl && attempt < 2) {
+    const src = attempt === 0 ? film.posterUrl : `${film.posterUrl}?retry=1`;
     return (
       <img
         className={cls}
-        src={film.posterUrl}
+        src={src}
         alt={`Постер: ${film.title}`}
-        loading="lazy"
         referrerPolicy="no-referrer"
-        onError={() => setBroken(true)}
+        onError={() => setTimeout(() => setAttempt((a) => a + 1), attempt === 0 ? 800 : 0)}
       />
     );
   }
