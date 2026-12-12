@@ -1,8 +1,17 @@
+import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import { applyTheme, initialTheme } from "../theme";
 import api from "../api/client";
 
 function Header({ user, setUser }) {
   const navigate = useNavigate();
+  const [theme, setTheme] = useState(initialTheme);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    setTheme(next);
+  };
 
   const logout = async () => {
     try {
@@ -34,6 +43,14 @@ function Header({ user, setUser }) {
             </>
           )}
           {!user && <NavLink to="/auth" className={link}>Вход / Регистрация</NavLink>}
+          <button
+            className="nav-btn theme-btn"
+            onClick={toggleTheme}
+            title={theme === "dark" ? "Светлая тема" : "Тёмная тема"}
+            aria-label={theme === "dark" ? "Включить светлую тему" : "Включить тёмную тему"}
+          >
+            {theme === "dark" ? "☀️" : "🌙"}
+          </button>
         </nav>
       </div>
     </div>

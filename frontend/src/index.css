@@ -477,3 +477,124 @@ td select {
   background: rgba(255, 255, 255, 0.7);
   color: #555;
 }
+
+/* ---------- тёмная тема ---------- */
+
+.theme-btn {
+  font-size: 15px;
+  line-height: 1;
+  padding: 6px 10px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background: radial-gradient(circle at top left, #3a1f3d 0, transparent 45%),
+              radial-gradient(circle at bottom right, #1b2a44 0, transparent 50%),
+              linear-gradient(135deg, #1a1426, #111827);
+  color: #e8e6f0;
+}
+
+html[data-theme="dark"] .card {
+  background: rgba(30, 27, 44, 0.88);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .demo-banner {
+  background: rgba(30, 27, 44, 0.7);
+  color: #b9b4cc;
+}
+
+html[data-theme="dark"] .nav-btn {
+  background: rgba(45, 40, 64, 0.95);
+  color: #e8e6f0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"] .nav-btn:hover {
+  background: #3b3456;
+}
+
+html[data-theme="dark"] .nav-btn-active,
+html[data-theme="dark"] .nav-btn-active:hover {
+  background: linear-gradient(135deg, #ff9bd3, #b793ff);
+  color: #fff;
+}
+
+html[data-theme="dark"] .btn-secondary {
+  background: #2d2840;
+  color: #e8e6f0;
+}
+
+html[data-theme="dark"] .input-row label,
+html[data-theme="dark"] th,
+html[data-theme="dark"] .film-desc {
+  color: #b9b4cc;
+}
+
+html[data-theme="dark"] .input-row input,
+html[data-theme="dark"] .input-row select,
+html[data-theme="dark"] .input-row textarea,
+html[data-theme="dark"] td select {
+  background: #1f1b2e;
+  border-color: #3d3657;
+  color: #e8e6f0;
+}
+
+html[data-theme="dark"] .film-card {
+  background: #241f36;
+  border-color: #342d4d;
+}
+
+html[data-theme="dark"] .tag-pill,
+html[data-theme="dark"] .status-badge,
+html[data-theme="dark"] .chips-row .chip {
+  background: #342d4d;
+  color: #e8e6f0;
+}
+
+html[data-theme="dark"] .chips-row .chip:hover {
+  background: #403862;
+}
+
+html[data-theme="dark"] .chips-row .chip-active {
+  background: #5a4d8c;
+}
+
+html[data-theme="dark"] th {
+  background: #241f36;
+}
+
+html[data-theme="dark"] th,
+html[data-theme="dark"] td {
+  border-bottom-color: #342d4d;
+}
+
+html[data-theme="dark"] tr:hover td,
+html[data-theme="dark"] .row-selected td {
+  background: #2b2541;
+}
+
+html[data-theme="dark"] .switch-toggle {
+  background: #2d2840;
+  border-color: #4a4170;
+}
+
+html[data-theme="dark"] .switch-toggle.on {
+  background: #1f5a3a;
+  border-color: #3fae6f;
+}
+
+html[data-theme="dark"] .error-text {
+  color: #ff7a8a;
+}
+
+html[data-theme="dark"] .success-text {
+  color: #5fd68f;
+}
+
+html[data-theme="dark"] .link {
+  color: #c4a3ff;
+}
