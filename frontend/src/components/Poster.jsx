@@ -1,4 +1,6 @@
-// Постер фильма. Если ссылки на картинку нет — рисуем цветную заглушку с первой буквой.
+import { useState } from "react";
+
+// Постер фильма. Если ссылки нет или картинка не загрузилась — рисуем цветную заглушку с первой буквой.
 const PALETTE = [
   ["#ff9bd3", "#b793ff"],
   ["#7fd1ff", "#9b8cff"],
@@ -8,9 +10,19 @@ const PALETTE = [
 ];
 
 function Poster({ film, small = false }) {
+  const [broken, setBroken] = useState(false);
   const cls = "poster" + (small ? " poster-small" : "");
-  if (film.posterUrl) {
-    return <img className={cls} src={film.posterUrl} alt={film.title} loading="lazy" />;
+  if (film.posterUrl && !broken) {
+    return (
+      <img
+        className={cls}
+        src={film.posterUrl}
+        alt={`Постер: ${film.title}`}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setBroken(true)}
+      />
+    );
   }
   const [a, b] = PALETTE[(film.id ?? 0) % PALETTE.length];
   return (
